@@ -1,0 +1,117 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+
+:root {
+    /* Updated Palette to match Stage 1 */
+    --promise-light: #f3e5f5; /* Soft Lavender */
+    --promise-purple: #9b59b6; /* Main Purple */
+    --promise-dark: #6a1b9a;   /* Dark Purple */
+    --white: #FFFFFF;
+}
+
+html, body {
+    margin: 0; padding: 0; width: 100%; height: 100%;
+    overflow: hidden; position: fixed; user-select: none; 
+    -webkit-user-select: none; touch-action: none; 
+}
+
+body {
+    background-color: var(--promise-light);
+    background-image: radial-gradient(var(--promise-purple) 1px, transparent 1px);
+    background-size: 20px 20px;
+    font-family: 'VT323', monospace;
+    display: flex; justify-content: center; align-items: center;
+}
+
+.container { width: 90%; max-width: 360px; text-align: center; z-index: 20; position: relative; }
+.hidden { display: none !important; }
+
+/* STAGE 1: PROMISE UI */
+.promise-area {
+    height: 150px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.4);
+    border: 3px solid var(--promise-purple);
+    border-radius: 20px;
+    margin: 30px 0;
+    box-shadow: 6px 6px 0 var(--promise-purple);
+}
+
+.promise-line {
+    position: absolute;
+    width: 80%;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--promise-purple), var(--promise-purple) 10px, transparent 10px, transparent 20px);
+    z-index: 1;
+    opacity: 0.3;
+}
+
+.hand-icon {
+    font-size: 70px;
+    position: absolute;
+    z-index: 10;
+    cursor: grab;
+    transition: filter 0.3s;
+}
+
+#hand-left { left: 10%; }
+#hand-right { right: 10%; transform: scaleX(-1); }
+
+.hand-icon.glow {
+    filter: drop-shadow(0 0 20px var(--promise-purple)) brightness(1.2);
+}
+
+.squeeze-indicator { font-size: 1.4rem; animation: blink 1.5s infinite; }
+
+/* STAGE 2: UPDATED COLOR PALETTE */
+.snap-pulse { display: inline-block; animation: snap 1s steps(1) infinite; }
+@keyframes snap { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+@keyframes popIn { 0% { transform: scale(0.8); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+
+.letter-card { 
+    background: var(--white); 
+    border: 4px solid var(--promise-purple); 
+    padding: 15px; 
+    border-radius: 15px; 
+    box-shadow: 8px 8px 0 var(--promise-purple); 
+}
+#stage2:not(.hidden) { animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+
+.player-card { 
+    background: #fff; 
+    border: 3px solid var(--promise-purple); 
+    border-radius: 12px; 
+    padding: 12px; 
+    margin-top: 15px; 
+}
+.player-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.album-art { width: 50px; height: 50px; border-radius: 8px; border: 2px solid var(--promise-dark); object-fit: cover; }
+.song-info { flex-grow: 1; text-align: left; }
+.song-name { font-size: 18px; color: var(--promise-dark); font-weight: bold; display: block; }
+.artist-name { font-size: 14px; color: #666; display: block; }
+
+.progress-container { width: 100%; height: 8px; background: var(--promise-light); border-radius: 5px; cursor: pointer; margin: 10px 0; position: relative; overflow: hidden; }
+.progress-bar { height: 100%; width: 0%; background: var(--promise-purple); }
+.time-info { display: flex; justify-content: space-between; font-size: 12px; color: #777; }
+
+.controls { display: flex; justify-content: center; gap: 8px; margin-top: 8px; }
+.btn { 
+    padding: 6px 12px; 
+    border: 2px solid var(--promise-purple); 
+    border-radius: 8px; 
+    font-family: inherit; 
+    cursor: pointer; 
+    background: var(--promise-light); 
+    box-shadow: 0 4px 0 var(--promise-dark); 
+}
+.btn:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--promise-dark); }
+.play-btn { background: var(--promise-purple); color: white; width: 40px; height: 40px; border-radius: 50%; border: none; cursor: pointer; font-size: 16px; }
+
+#lyricsPanel { max-height: 0; overflow-y: auto; transition: max-height 0.5s ease-out; background: #faf5ff; font-size: 14px; text-align: left; }
+#lyricsPanel.open { max-height: 150px; padding: 10px; border: 1px dashed var(--promise-purple); margin-top: 10px; }
+
+.heart { position: fixed; top: -20px; font-size: 20px; z-index: 5; pointer-events: none; animation: fall linear forwards; }
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
